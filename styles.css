@@ -1,0 +1,726 @@
+:root {
+    /* Angry Birds Color Palette */
+    --angry-red: #E63946;
+    --angry-red-dark: #C1121F;
+    --angry-yellow: #FFD93D;
+    --angry-yellow-dark: #FFC107;
+    --angry-blue: #4A90E2;
+    --angry-blue-dark: #357ABD;
+    --angry-green: #6BCB77;
+    --angry-green-dark: #4CAF50;
+    --angry-orange: #FF8C42;
+    --angry-black: #2B2D42;
+    --angry-white: #FFFFFF;
+    --sky-blue: #87CEEB;
+    --cloud-white: #F8F9FA;
+    --grass-green: #7CB342;
+    --grass-green-dark: #558B2F;
+    --dirt-brown: #8D6E63;
+    
+    /* Theme Colors */
+    --primary-color: var(--angry-red);
+    --primary-dark: var(--angry-red-dark);
+    --secondary-color: var(--angry-yellow);
+    --accent-blue: var(--angry-blue);
+    --accent-green: var(--angry-green);
+    --background: linear-gradient(180deg, #4FC3F7 0%, #29B6F6 30%, #03A9F4 50%, #7CB342 70%, #558B2F 100%);
+    --surface: var(--angry-white);
+    --text-primary: var(--angry-black);
+    --text-secondary: #4A5568;
+    --border: #E2E8F0;
+    --success: var(--angry-green);
+    --error: var(--angry-red);
+    --shadow: 0 4px 6px rgba(43, 45, 66, 0.15), 0 2px 4px rgba(43, 45, 66, 0.1);
+    --shadow-lg: 0 10px 20px rgba(43, 45, 66, 0.2), 0 6px 6px rgba(43, 45, 66, 0.15);
+    --shadow-card: 0 8px 16px rgba(230, 57, 70, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(180deg, #4FC3F7 0%, #29B6F6 25%, #03A9F4 40%, #7CB342 65%, #558B2F 85%, #33691E 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Angry Birds Background - Sky with clouds and grass */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        /* Clouds in the sky */
+        radial-gradient(ellipse 200px 80px at 15% 20%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.4) 40%, transparent 70%),
+        radial-gradient(ellipse 180px 70px at 45% 15%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 40%, transparent 70%),
+        radial-gradient(ellipse 220px 90px at 75% 25%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.4) 40%, transparent 70%),
+        radial-gradient(ellipse 160px 60px at 90% 18%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 40%, transparent 70%),
+        /* Grass texture at bottom */
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(76, 175, 80, 0.1) 2px,
+            rgba(76, 175, 80, 0.1) 4px
+        );
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 0;
+    animation: cloudFloat 30s ease-in-out infinite;
+}
+
+@keyframes cloudFloat {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(20px); }
+}
+
+/* Grass blades effect at the bottom */
+body::after {
+    content: '';
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15%;
+    background: 
+        /* Grass blades pattern */
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 8px,
+            rgba(76, 175, 80, 0.3) 8px,
+            rgba(76, 175, 80, 0.3) 10px
+        ),
+        linear-gradient(180deg, transparent 0%, rgba(51, 105, 30, 0.4) 100%);
+    pointer-events: none;
+    z-index: 0;
+    clip-path: polygon(
+        0% 100%,
+        2% 95%,
+        4% 98%,
+        6% 92%,
+        8% 97%,
+        10% 94%,
+        12% 99%,
+        14% 93%,
+        16% 96%,
+        18% 91%,
+        20% 98%,
+        22% 94%,
+        24% 97%,
+        26% 92%,
+        28% 95%,
+        30% 99%,
+        32% 93%,
+        34% 96%,
+        36% 91%,
+        38% 98%,
+        40% 94%,
+        42% 97%,
+        44% 92%,
+        46% 95%,
+        48% 99%,
+        50% 93%,
+        52% 96%,
+        54% 91%,
+        56% 98%,
+        58% 94%,
+        60% 97%,
+        62% 92%,
+        64% 95%,
+        66% 99%,
+        68% 93%,
+        70% 96%,
+        72% 91%,
+        74% 98%,
+        76% 94%,
+        78% 97%,
+        80% 92%,
+        82% 95%,
+        84% 99%,
+        86% 93%,
+        88% 96%,
+        90% 91%,
+        92% 98%,
+        94% 94%,
+        96% 97%,
+        98% 92%,
+        100% 100%
+    );
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header - Angry Birds Style */
+.header {
+    background: linear-gradient(135deg, var(--angry-red) 0%, #FF6B6B 50%, var(--angry-orange) 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--angry-red-dark);
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    animation: float 20s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(30px, 30px) rotate(360deg); }
+}
+
+.logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    text-shadow: 4px 4px 0px var(--angry-red-dark), 8px 8px 0px rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+    transform: rotate(-2deg);
+    animation: bounce 2s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-10px); }
+}
+
+.tagline {
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 2rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* Filters Section */
+.filters-section {
+    margin-bottom: 2rem;
+}
+
+.filters-card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    border: 4px solid var(--angry-yellow);
+    position: relative;
+    overflow: hidden;
+}
+
+.filters-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--angry-yellow) 2px, transparent 2px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+    pointer-events: none;
+}
+
+.filters-card h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--angry-red);
+    text-shadow: 2px 2px 0px var(--angry-yellow);
+    position: relative;
+    z-index: 1;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--angry-black);
+    font-size: 1rem;
+    font-family: 'Fredoka', cursive;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 0.875rem;
+    border: 3px solid var(--angry-blue);
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: 'Fredoka', cursive;
+    transition: all 0.3s;
+    background: var(--cloud-white);
+    color: var(--text-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--angry-red);
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2), 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.02);
+}
+
+.search-btn {
+    width: 100%;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, var(--angry-red) 0%, var(--angry-orange) 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Fredoka One', cursive;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 12px rgba(230, 57, 70, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+    border: 4px solid var(--angry-red-dark);
+}
+
+.search-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 16px rgba(230, 57, 70, 0.5);
+    background: linear-gradient(135deg, var(--angry-red-dark) 0%, var(--angry-red) 100%);
+}
+
+.search-btn:active {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: 0 4px 8px rgba(230, 57, 70, 0.4);
+}
+
+/* Loading & Error States */
+.loading,
+.error {
+    text-align: center;
+    padding: 3rem;
+    background: var(--surface);
+    border-radius: 24px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    border: 4px solid var(--angry-yellow);
+}
+
+.loading.hidden,
+.error.hidden {
+    display: none;
+}
+
+.spinner {
+    border: 6px solid var(--angry-yellow);
+    border-top: 6px solid var(--angry-red);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-family: 'Fredoka', cursive;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--angry-red);
+}
+
+.error {
+    background: #FFF5F5;
+    color: var(--error);
+    border: 4px solid var(--angry-red);
+    font-family: 'Fredoka', cursive;
+    font-weight: 600;
+}
+
+/* Jobs Section */
+.jobs-section {
+    margin-top: 2rem;
+}
+
+.results-header {
+    margin-bottom: 1.5rem;
+}
+
+.results-header h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--angry-red);
+    text-shadow: 2px 2px 0px var(--angry-yellow);
+}
+
+.jobs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Job Card - Angry Birds Style */
+.job-card {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    border: 4px solid var(--angry-blue);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.job-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--angry-blue) 1px, transparent 1px);
+    background-size: 15px 15px;
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.job-card:hover {
+    transform: translateY(-8px) rotate(1deg) scale(1.02);
+    box-shadow: 0 12px 24px rgba(74, 144, 226, 0.3);
+    border-color: var(--angry-red);
+}
+
+.job-card:nth-child(even):hover {
+    transform: translateY(-8px) rotate(-1deg) scale(1.02);
+}
+
+.job-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.company-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    object-fit: cover;
+    background: var(--angry-yellow);
+    border: 4px solid var(--angry-red);
+    flex-shrink: 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.job-title-section {
+    flex: 1;
+}
+
+.job-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--angry-red);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+    text-shadow: 1px 1px 0px var(--angry-yellow);
+}
+
+.company-name {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-family: 'Fredoka', cursive;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.job-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: var(--angry-yellow);
+    border: 3px solid var(--angry-red);
+    border-radius: 16px;
+    font-size: 0.9rem;
+    color: var(--angry-black);
+    font-weight: 600;
+    font-family: 'Fredoka', cursive;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.job-badge.type {
+    background: var(--angry-blue);
+    border-color: var(--angry-blue-dark);
+    color: white;
+}
+
+.job-badge.level {
+    background: var(--angry-green);
+    border-color: var(--angry-green-dark);
+    color: white;
+}
+
+.job-excerpt {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    flex: 1;
+    font-family: 'Fredoka', cursive;
+    position: relative;
+    z-index: 1;
+}
+
+.job-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    max-height: 150px;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Fredoka', cursive;
+}
+
+.job-description.expanded {
+    max-height: none;
+}
+
+.job-description::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: linear-gradient(to bottom, transparent, var(--surface));
+    pointer-events: none;
+}
+
+.job-description.expanded::after {
+    display: none;
+}
+
+.toggle-description {
+    background: none;
+    border: none;
+    color: var(--angry-red);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Fredoka', cursive;
+    padding: 0;
+    margin-bottom: 1rem;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.toggle-description:hover {
+    text-decoration: underline;
+    color: var(--angry-red-dark);
+}
+
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 3px solid var(--angry-yellow);
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.salary-info {
+    font-size: 1rem;
+    color: var(--angry-green-dark);
+    font-weight: 700;
+    font-family: 'Fredoka', cursive;
+}
+
+.pub-date {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-family: 'Fredoka', cursive;
+    font-weight: 500;
+}
+
+.view-job-btn {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--angry-red) 0%, var(--angry-orange) 100%);
+    color: white;
+    border: 3px solid var(--angry-red-dark);
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Fredoka One', cursive;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(230, 57, 70, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.view-job-btn:hover {
+    background: linear-gradient(135deg, var(--angry-red-dark) 0%, var(--angry-red) 100%);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 12px rgba(230, 57, 70, 0.4);
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, var(--angry-black) 0%, #1A1B2E 100%);
+    border-top: 6px solid var(--angry-red);
+    padding: 2rem 0;
+    text-align: center;
+    color: white;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.footer a {
+    color: var(--angry-yellow);
+    text-decoration: none;
+    font-weight: 600;
+    font-family: 'Fredoka', cursive;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: var(--angry-yellow-dark);
+}
+
+.footer p {
+    font-family: 'Fredoka', cursive;
+    margin: 0.5rem 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo {
+        font-size: 2.2rem;
+    }
+    
+    .tagline {
+        font-size: 1.1rem;
+    }
+    
+    .filters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .jobs-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .job-card {
+        padding: 1.25rem;
+    }
+    
+    .job-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+    
+    .filters-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .filters-card {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+    
+    .header {
+        padding: 2rem 0;
+    }
+    
+    .logo {
+        font-size: 1.8rem;
+    }
+    
+    .search-btn {
+        font-size: 1.1rem;
+        padding: 1rem;
+    }
+}

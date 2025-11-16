@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Jobs Portal - Find Your Dream Remote Job</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🐦 Angry Jobs Portal</h1>
+            <p class="tagline">Launch your career with remote opportunities!</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Search and Filter Section -->
+            <section class="filters-section">
+                <div class="filters-card">
+                    <h2>Search & Filter Jobs</h2>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label for="search-tag">Search Keywords</label>
+                            <input type="text" id="search-tag" placeholder="e.g., Python, Marketing, Design">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="geo-filter">Region</label>
+                            <select id="geo-filter">
+                                <option value="">All Regions</option>
+                                <option value="usa">USA</option>
+                                <option value="canada">Canada</option>
+                                <option value="uk">UK</option>
+                                <option value="europe">Europe</option>
+                                <option value="asia">Asia</option>
+                                <option value="australia">Australia</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="industry-filter">Industry</label>
+                            <select id="industry-filter">
+                                <option value="">All Industries</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="copywriting">Copywriting</option>
+                                <option value="design">Design</option>
+                                <option value="development">Development</option>
+                                <option value="supporting">Customer Support</option>
+                                <option value="sales">Sales</option>
+                                <option value="hr">HR</option>
+                                <option value="finance">Finance</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="count-filter">Number of Jobs</label>
+                            <select id="count-filter">
+                                <option value="10">10</option>
+                                <option value="20" selected>20</option>
+                                <option value="30">30</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="search-btn" class="search-btn">Search Jobs</button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading remote jobs...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error hidden"></div>
+
+            <!-- Jobs Results Section -->
+            <section id="jobs-section" class="jobs-section">
+                <div class="results-header">
+                    <h2 id="results-count">0 Jobs Found</h2>
+                </div>
+                <div id="jobs-container" class="jobs-container">
+                    <!-- Jobs will be dynamically inserted here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Powered by <a href="https://jobicy.com" target="_blank">Jobicy API</a></p>
+            <p>&copy; 2024 Remote Jobs Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
